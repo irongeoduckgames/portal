@@ -6,19 +6,18 @@
   <title>VR Baseplate</title>
   <link rel="icon" href="data:,">
   <style>
-    body { margin: 0; overflow: hidden; background: #a9c4d6; font: 15px/1.5 system-ui, sans-serif; }
-    canvas { display: block; }
-    #help { position: fixed; top: 16px; left: 16px; max-width: 300px; padding: 12px 16px;
-      border-radius: 8px; background: #1d2a30e0; color: #fff; pointer-events: none; }
-    #help p { margin: 0; }
-    #help p + p { margin-top: 8px; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1d2a30;
+      color: #fff; font: 18px/1.5 system-ui, sans-serif; }
+    main { max-width: 420px; padding: 24px 24px 96px; text-align: center; }
+    h1 { margin: 0 0 12px; font-size: 32px; }
+    p { margin: 0; }
   </style>
 </head>
 <body>
-  <div id="help">
-    <p><b>In VR:</b> push off the ground and walls with your hands to move. Right stick turns.</p>
-    <p><b>On a computer:</b> drag to look, WASD to move, Space to jump.</p>
-  </div>
+  <main>
+    <h1>VR Baseplate</h1>
+    <p>Open this page in a VR headset. Push off the ground and walls with your hands to move. The right stick turns.</p>
+  </main>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

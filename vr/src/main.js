@@ -2,16 +2,14 @@ import * as THREE from '../vendor/three.module.js';
 import { VRButton } from '../vendor/VRButton.js';
 import { World } from './world.js';
 import { Locomotion, TUNING } from './locomotion.js';
-import { DesktopControls } from './desktop.js';
 
 const SNAP_TURN = Math.PI / 6;
 const FALL_LIMIT = -15;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.xr.enabled = true;
 renderer.xr.setReferenceSpaceType('local-floor');
-document.body.append(renderer.domElement, VRButton.createButton(renderer));
+document.body.append(VRButton.createButton(renderer));
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xa9c4d6);
@@ -40,7 +38,6 @@ const handMeshes = [0x3fb6a8, 0xf0a13a].map((color) => {
 });
 
 const locomotion = new Locomotion(world);
-const desktop = new DesktopControls(renderer.domElement);
 let snapReady = true;
 let lastTime = 0;
 
@@ -82,30 +79,11 @@ function stepVR(dt, frame) {
   if (locomotion.head.y < FALL_LIMIT) locomotion.respawn(head);
 }
 
-function stepDesktop(dt) {
-  const head = new THREE.Vector3();
-  desktop.drive(locomotion);
-  locomotion.step(dt, head, [null, null]);
-  if (locomotion.head.y < FALL_LIMIT) locomotion.respawn(head);
-  camera.position.copy(head);
-  camera.rotation.set(desktop.pitch, 0, 0);
-}
-
-function resize() {
-  if (renderer.xr.isPresenting) return;
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-}
-addEventListener('resize', resize);
-renderer.xr.addEventListener('sessionend', resize);
-resize();
-
 renderer.setAnimationLoop((time, frame) => {
+  if (!renderer.xr.isPresenting) return; // VR only: nothing runs on a flat screen
   const dt = Math.min((time - lastTime) / 1000, 0.05);
   lastTime = time;
-  if (renderer.xr.isPresenting) stepVR(dt, frame);
-  else stepDesktop(dt);
+  stepVR(dt, frame);
 
   player.position.copy(locomotion.position);
   player.rotation.y = locomotion.yaw;
