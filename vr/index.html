@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VR Baseplate</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 0; overflow: hidden; background: #a9c4d6; font: 15px/1.5 system-ui, sans-serif; }
+    canvas { display: block; }
+    #help { position: fixed; top: 16px; left: 16px; max-width: 300px; padding: 12px 16px;
+      border-radius: 8px; background: #1d2a30e0; color: #fff; pointer-events: none; }
+    #help p { margin: 0; }
+    #help p + p { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div id="help">
+    <p><b>In VR:</b> push off the ground and walls with your hands to move. Right stick turns.</p>
+    <p><b>On a computer:</b> drag to look, WASD to move, Space to jump.</p>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
